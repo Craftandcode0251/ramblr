@@ -76,10 +76,10 @@ class CleanupPersonaTest {
 
     // --- Persona list integrity ---
 
-    @Test fun `built-in list contains all seven task-oriented personas`() {
-        assertEquals(7, CleanupPersonas.BUILT_IN.size)
+    @Test fun `built-in list contains all eight task-oriented personas`() {
+        assertEquals(8, CleanupPersonas.BUILT_IN.size)
         assertEquals(
-            setOf("natural", "formal", "casual", "notes", "email", "concise", "diplomatic"),
+            setOf("hinglish", "natural", "formal", "casual", "notes", "email", "concise", "diplomatic"),
             CleanupPersonas.BUILT_IN.map { it.key }.toSet()
         )
     }
@@ -106,13 +106,17 @@ class CleanupPersonaTest {
 
     // --- Lookup / default / resolvePrompt logic (unchanged from the pre-#40 CleanupStyle) ---
 
-    @Test fun `default persona is natural`() {
-        assertSame(CleanupPersonas.NATURAL, CleanupPersonas.DEFAULT)
+    @Test fun `default persona is hinglish`() {
+        assertSame(CleanupPersonas.HINGLISH, CleanupPersonas.DEFAULT)
     }
 
     @Test fun `natural maps to natural prompt byte for byte`() {
         assertEquals(PostProcessor.NATURAL_PROMPT, CleanupPersonas.NATURAL.prompt)
-        assertEquals(PostProcessor.NATURAL_PROMPT, PostProcessor.DEFAULT_PROMPT)
+    }
+
+    @Test fun `hinglish maps to the default prompt byte for byte`() {
+        assertEquals(PostProcessor.HINGLISH_PROMPT, CleanupPersonas.HINGLISH.prompt)
+        assertEquals(PostProcessor.HINGLISH_PROMPT, PostProcessor.DEFAULT_PROMPT)
     }
 
     @Test fun `fromKey resolves every built-in key to the same instance`() {
