@@ -39,7 +39,9 @@ class NaturalPromptTest {
     }
 
     @Test fun `migration - a saved copy of the old default with no chosen style becomes the new default`() {
-        assertEquals(PostProcessor.NATURAL_PROMPT, PostProcessor.effectiveSavedPrompt(PostProcessor.DEV_PROMPT, null))
+        // The target is whatever DEFAULT_PROMPT is in this build, not the historical Natural text:
+        // the point of the migration is that an un-customised install follows the current default.
+        assertEquals(PostProcessor.DEFAULT_PROMPT, PostProcessor.effectiveSavedPrompt(PostProcessor.DEV_PROMPT, null))
     }
 
     @Test fun `migration - an explicitly chosen Formal persona keeps DEV_PROMPT`() {
