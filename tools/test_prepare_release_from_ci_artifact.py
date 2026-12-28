@@ -91,7 +91,7 @@ def dexdump_output() -> str:
     for owner, descriptor in constructors.items():
         result.append(f"Class descriptor  : 'Lcom/k2fsa/sherpa/onnx/{owner};'\nname          : '<init>'\ntype          : '{descriptor}'")
     for owner, values in reflections.items():
-        result.append(f"Class descriptor  : 'Lcom/trevornk/ramblr/{owner};'\n" + "\n".join(
+        result.append(f"Class descriptor  : 'Lcom/craftandcode/voicenotes/{owner};'\n" + "\n".join(
             f"name          : '{name}'\ntype          : '{descriptor}'" for name, descriptor in values.items()))
     return "\n".join(result)
 

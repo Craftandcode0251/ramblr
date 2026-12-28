@@ -12,7 +12,7 @@
 -keep class com.k2fsa.sherpa.onnx.OnlineRecognizer { native <methods>; }
 -keep class com.k2fsa.sherpa.onnx.OnlineStream { native <methods>; }
 -keep class com.k2fsa.sherpa.onnx.Vad { native <methods>; }
--keep class com.trevornk.ramblr.LlamaCppInference { native <methods>; }
+-keep class com.craftandcode.voicenotes.LlamaCppInference { native <methods>; }
 
 # sherpa-onnx reads these config fields with GetFieldID and hard-coded descriptors. Keep only the
 # offline/online/VAD configuration graph that Ramblr exposes to its vendored JNI binding.
@@ -61,14 +61,14 @@
 # Shared-source reflective lookups: only github contains these classes. Preserve exactly the
 # public Kotlin object/companion members read by MainActivity and the github-only Activity name
 # read by AdvancedActivity; storefront remains free to remove the whole feature.
--keep class com.trevornk.ramblr.SelfUpdatePrefs {
-    public static final com.trevornk.ramblr.SelfUpdatePrefs INSTANCE;
+-keep class com.craftandcode.voicenotes.SelfUpdatePrefs {
+    public static final com.craftandcode.voicenotes.SelfUpdatePrefs INSTANCE;
     public boolean isNotifyEnabled(android.content.Context);
 }
--keep class com.trevornk.ramblr.SelfUpdateCheckWorker {
-    public static final com.trevornk.ramblr.SelfUpdateCheckWorker$Companion Companion;
+-keep class com.craftandcode.voicenotes.SelfUpdateCheckWorker {
+    public static final com.craftandcode.voicenotes.SelfUpdateCheckWorker$Companion Companion;
 }
--keep class com.trevornk.ramblr.SelfUpdateCheckWorker$Companion {
+-keep class com.craftandcode.voicenotes.SelfUpdateCheckWorker$Companion {
     public void schedule(android.content.Context);
 }
--keep class com.trevornk.ramblr.SelfUpdateSettingsActivity
+-keep class com.craftandcode.voicenotes.SelfUpdateSettingsActivity

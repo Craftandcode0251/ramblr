@@ -75,7 +75,7 @@ The digest must equal the recorded one. If it differs, or the build-time evidenc
 Run the following from the Ramblr Git checkout. `catalog_blob` resolves the catalog for a full source commit. `check_catalog` checks a snapshot against the recorded shipping blob. For the live check, set `job_workdir` to the absolute workdir read from the exact job in the deployed Hermes profile. Read it from the scheduler even if a newer snapshot directory is already present. Confirm that the configured script still resolves its catalog relative to that workdir. The check reads raw file bytes and leaves Git and Hermes state untouched.
 
 ```sh
-catalog_path=app/src/main/kotlin/com/trevornk/ramblr/ModelDownloader.kt
+catalog_path=app/src/main/kotlin/com/craftandcode/voicenotes/ModelDownloader.kt
 
 catalog_blob() (
   commit=${1-}
@@ -133,7 +133,7 @@ Only the latest release gets fixes under [SECURITY.md](../SECURITY.md). Older ve
 | GitHub shipped | 1.2.2 (70) | `v1.2.2` | `69eb462ace59dfc01712b8184d49265677cb7785` | `5d166e1cebfd65c7982c04bd19f1d7866dde8678` |
 | F-Droid published | 1.1.1 (65) | `v1.1.1` | `4054bc185a109147ffc3f0c23a5967431cb36f57` | `5d166e1cebfd65c7982c04bd19f1d7866dde8678` |
 
-The official F-Droid package page explicitly listed Version 1.1.1 (65), and the linked download returned HTTP 200 with the APK. The official `fdroiddata` master metadata pins commit `4054bc185a109147ffc3f0c23a5967431cb36f57` in the build entry for `versionCode: 65`. This publication evidence takes precedence over `CurrentVersion: 1.2.2` or a suggested version label. [F-Droid package page](https://f-droid.org/packages/com.trevornk.ramblr/), [version 65 APK](https://f-droid.org/repo/com.trevornk.ramblr_65.apk), [fdroiddata build metadata](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.trevornk.ramblr.yml).
+The official F-Droid package page explicitly listed Version 1.1.1 (65), and the linked download returned HTTP 200 with the APK. The official `fdroiddata` master metadata pins commit `4054bc185a109147ffc3f0c23a5967431cb36f57` in the build entry for `versionCode: 65`. This publication evidence takes precedence over `CurrentVersion: 1.2.2` or a suggested version label. [F-Droid package page](https://f-droid.org/packages/com.craftandcode.voicenotes/), [version 65 APK](https://f-droid.org/repo/com.craftandcode.voicenotes_65.apk), [fdroiddata build metadata](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.craftandcode.voicenotes.yml).
 
 Any verified snapshot with the shared catalog blob covers both published builds. F-Droid also listed v1.0.60 and v1.0.59 as older versions. The archived v1.0.60 catalog at `c14b50f36fe04b377986cf4582c19981dd8551a9` has blob `9448e08982e43c147c1d99a79869236b9be2bd47`. A metadata mismatch for an older pin establishes a discrepancy with the upstream metadata. Establishing new archive byte evidence requires a full download and hash.
 

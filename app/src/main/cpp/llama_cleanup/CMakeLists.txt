@@ -10,12 +10,12 @@
 #   - Builds exactly one shared library ("llama-cleanup-jni", matching
 #     LlamaCppInference.LIBRARY_NAME) instead of upstream's matrix of ARMv8/8.2/8.4
 #     CPU-feature-specific variants selected at runtime -- that's a real performance
-#     optimization SmolChat-Android made, but a v1 YAGNI cut here: Ramblr already restricts
+#     optimization SmolChat-Android made, but a v1 YAGNI cut here: Voice Notes already restricts
 #     `ndk.abiFilters` to arm64-v8a only (see app/build.gradle.kts), so a single baseline
 #     armv8-a build covers every device this app installs on, at the cost of not using
 #     newer CPU dot-product/fp16 instructions where available.
 #   - Builds only llama_cleanup_jni.cpp + LLMInference.cpp (drops smollm's separate
-#     ggufreader shared library -- Ramblr hardcodes context size/threads rather than reading
+#     ggufreader shared library -- Voice Notes hardcodes context size/threads rather than reading
 #     them from GGUF metadata at runtime, since it ships exactly one curated model; see
 #     ModelDownloader.kt's LOCAL_CLEANUP_MODEL).
 #
@@ -200,7 +200,7 @@ endforeach()
 # host-dependent one -- reliably wins on every host's compiler invocation regardless of what
 # ggml's own git lookup found or didn't find. Value picked to match llama.cpp's own no-git
 # fallback convention (see LLAMA_BUILD_COMMIT "unknown" above) for consistency; this is purely a
-# diagnostic string ggml prints/exposes via ggml_commit(), not anything Ramblr's own code reads.
+# diagnostic string ggml prints/exposes via ggml_commit(), not anything Voice Notes' own code reads.
 target_compile_definitions(ggml-base PRIVATE GGML_COMMIT="unknown")
 
 set(LLAMA_DIR_RELATIVE "../../../../../llama.cpp")

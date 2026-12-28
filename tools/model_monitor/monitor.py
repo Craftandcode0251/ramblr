@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 from catalog import CatalogError, Pin, REV, SHA, parse_catalog
 
-CATALOG_PATH = Path("app/src/main/kotlin/com/trevornk/ramblr/ModelDownloader.kt")
+CATALOG_PATH = Path("app/src/main/kotlin/com/craftandcode/voicenotes/ModelDownloader.kt")
 CATALOG_BYTES = 512 * 1024
 API_BYTES = 3 * 1024 * 1024
 API_SECONDS = 8

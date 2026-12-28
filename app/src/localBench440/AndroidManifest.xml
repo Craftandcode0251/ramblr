@@ -8,13 +8,13 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" tools:node="remove" />
 
-    <application android:allowBackup="false" android:label="Ramblr #440 Local"
+    <application android:allowBackup="false" android:label="Voice Notes #440 Local"
         tools:replace="android:allowBackup,android:label">
         <activity android:name=".ImeTestHarnessActivity" tools:node="remove" />
         <receiver android:name=".DebugDeliverReceiver" tools:node="remove" />
-        <service android:name=".RamblrImeService" android:label="Ramblr #440 Local keyboard"
+        <service android:name=".RamblrImeService" android:label="Voice Notes #440 Local keyboard"
             tools:replace="android:label" />
-        <service android:name=".WhisperAccessibilityService" android:label="Ramblr #440 Local ring"
+        <service android:name=".WhisperAccessibilityService" android:label="Voice Notes #440 Local ring"
             tools:replace="android:label" />
     </application>
 </manifest>

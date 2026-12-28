@@ -3,7 +3,7 @@
 Prepared against `main` @ `d61a4a2820f0d8a47f83256cc3ebcb62604f1675`, then
 UPDATED after implementing and verifying the FetchContent fix (see
 "IMPLEMENTATION UPDATE" below) against the local uncommitted working tree.
-Companion file: `metadata-draft.yml` (draft `com.trevornk.ramblr.yml`).
+Companion file: `metadata-draft.yml` (draft `com.craftandcode.voicenotes.yml`).
 
 ## TL;DR verdict
 
@@ -366,7 +366,7 @@ fix and stages a `Builds:` entry.
 - `pip3 install fdroidserver` succeeded in well under 2 minutes (no hang),
   installing `fdroidserver 2.4.5` plus its full dependency tree
   (androguard, GitPython, cryptography, etc).
-- Ran `fdroid lint com.trevornk.ramblr` against the draft in a scratch
+- Ran `fdroid lint com.craftandcode.voicenotes` against the draft in a scratch
   sandbox dir (`/tmp/fdroid-lint-test`, NOT the ramblr repo, NOT a real
   fdroiddata clone — just enough directory structure for `fdroid lint` to
   parse the one metadata file). This **actually caught two real mistakes**

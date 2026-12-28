@@ -12,9 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UPDATER_DESCRIPTORS = (
-    "Lcom/trevornk/ramblr/SelfUpdatePrefs;",
-    "Lcom/trevornk/ramblr/SelfUpdateCheckWorker;",
-    "Lcom/trevornk/ramblr/SelfUpdateSettingsActivity;",
+    "Lcom/craftandcode/voicenotes/SelfUpdatePrefs;",
+    "Lcom/craftandcode/voicenotes/SelfUpdateCheckWorker;",
+    "Lcom/craftandcode/voicenotes/SelfUpdateSettingsActivity;",
 )
 JNI_SURFACES = {
     "Lcom/k2fsa/sherpa/onnx/OfflineRecognizer;": (
@@ -35,7 +35,7 @@ JNI_SURFACES = {
         "delete", "newFromAsset", "newFromFile", "acceptWaveform", "compute", "empty",
         "pop", "clear", "front", "isSpeechDetected", "reset", "flush",
     ),
-    "Lcom/trevornk/ramblr/LlamaCppInference;": (
+    "Lcom/craftandcode/voicenotes/LlamaCppInference;": (
         "loadModel", "addChatMessage", "setInferenceBudgetMs", "startCompletion",
         "completionLoop", "stopCompletion", "close",
     ),
@@ -68,11 +68,11 @@ JNI_RESULT_CONSTRUCTORS = {
 }
 REFLECTION_CONTRACT = {
     "SelfUpdatePrefs": {
-        "INSTANCE": "Lcom/trevornk/ramblr/SelfUpdatePrefs;",
+        "INSTANCE": "Lcom/craftandcode/voicenotes/SelfUpdatePrefs;",
         "isNotifyEnabled": "(Landroid/content/Context;)Z",
     },
     "SelfUpdateCheckWorker": {
-        "Companion": "Lcom/trevornk/ramblr/SelfUpdateCheckWorker$Companion;",
+        "Companion": "Lcom/craftandcode/voicenotes/SelfUpdateCheckWorker$Companion;",
     },
     "SelfUpdateCheckWorker$Companion": {"schedule": "(Landroid/content/Context;)V"},
 }
@@ -230,7 +230,7 @@ def verify_dex_contract_from_classes(classes: dict[str, str], github: bool) -> N
                 f"JNI constructor missing or descriptor changed: {class_name}{signature}")
     if github:
         for owner, required_members in REFLECTION_CONTRACT.items():
-            block = classes.get(f"Lcom/trevornk/ramblr/{owner};")
+            block = classes.get(f"Lcom/craftandcode/voicenotes/{owner};")
             members = dexdump_members(block) if block is not None else {}
             for member, descriptor in required_members.items():
                 require(descriptor in members.get(member, set()),

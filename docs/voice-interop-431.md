@@ -21,7 +21,7 @@ Device results come from a Pixel 10a (`google/stallion/stallion:17/CP4A.261205.0
 Verified by test on the Pixel or by reading source (marked):
 
 - **Gboard** uses neither public interface. Its mic opens Gboard's own in-keyboard voice typing. A probe activity registered for `RECOGNIZE_SPEECH` and a probe `RecognitionService` were both installed. **No probe event fired**: no activity start, no service start, no chooser. Audio source was `VOICE_RECOGNITION` from `com.google.android.inputmethod.latin`.
-- **HeliBoard 4.2** (source `RichInputMethodManager.switchToShortcutIme`, commit 1063863) uses the IME route. Its mic toolbar key appears only when `getShortcutInputMethodsAndSubtypes()` is non-empty. With Google's voice IME as the shortcut, the key opened Google's panel. With Ramblr as the shortcut, it switched the active IME to `com.trevornk.ramblr/.RamblrImeService` and showed "Ready to dictate".
+- **HeliBoard 4.2** (source `RichInputMethodManager.switchToShortcutIme`, commit 1063863) uses the IME route. Its mic toolbar key appears only when `getShortcutInputMethodsAndSubtypes()` is non-empty. With Google's voice IME as the shortcut, the key opened Google's panel. With Ramblr as the shortcut, it switched the active IME to `com.craftandcode.voicenotes/.RamblrImeService` and showed "Ready to dictate".
 - **FlorisBoard** (source `FlorisImeService.switchToVoiceInputMethod`, commit d92cf48) scans every enabled IME's declared subtypes for mode `voice`. It does not use the enabled-subtype list, so it should find Ramblr by default. Source only.
 - **AnySoftKeyboard** (source `IntentApiTrigger`) calls `ACTION_RECOGNIZE_SPEECH` and gates on `queryIntentActivities`. It is the one inspected keyboard on the intent route. Source only.
 - **Samsung Keyboard** (`com.samsung.android.honeyboard`): not tested. FUTO's compatibility README says it only allows Samsung Voice Input or Google Voice Input; that is a third-party claim. Inventory of the Fold: One UI 9.0, default IME is Gboard, voice recognition service is Google's, Samsung Keyboard enabled but not default.
@@ -32,7 +32,7 @@ Not done: Samsung Keyboard on the Fold, SwiftKey, FUTO Keyboard, Gboard on a sec
 
 `RamblrImeService` declares one subtype, `mode=voice`, with no locale (`res/xml/method.xml`). On the Pixel the framework's enabled-subtype list for Ramblr was **empty**, so `getShortcutInputMethodsAndSubtypes()` returned nothing and HeliBoard hid its mic key.
 
-After adding the subtype to `enabled_input_methods` (`com.trevornk.ramblr/.RamblrImeService;-1943950131`), the same API returned Ramblr and the HeliBoard mic key switched to it.
+After adding the subtype to `enabled_input_methods` (`com.craftandcode.voicenotes/.RamblrImeService;-1943950131`), the same API returned Ramblr and the HeliBoard mic key switched to it.
 
 Two framework limits remain even then:
 

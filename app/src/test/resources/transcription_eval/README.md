@@ -1,7 +1,7 @@
 # Transcription eval fixture corpus (#129)
 
 This directory defines the fixture corpus for the **manual** Gemini transcription benchmark
-(`app/src/test/kotlin/com/trevornk/ramblr/tools/GeminiTranscriptionBenchmark.kt`). It is
+(`app/src/test/kotlin/com/craftandcode/voicenotes/tools/GeminiTranscriptionBenchmark.kt`). It is
 deliberately shipped **empty**: `manifest.json` contains a placeholder, zero-entry `fixtures`
 array, and **no audio files are checked into this repository**.
 

@@ -38,7 +38,7 @@ smoke steps.
 
 ```sh
 serial=emulator-XXXX
-adb -s "$serial" shell -T "run-as com.trevornk.ramblr sh -c 'mkdir -p files && cat >> files/dictation_history.jsonl'" <<'JSONL'
+adb -s "$serial" shell -T "run-as com.craftandcode.voicenotes sh -c 'mkdir -p files && cat >> files/dictation_history.jsonl'" <<'JSONL'
 {"timestamp":1797480000000,"rawText":"Um we meet Tuesday at noon then review the synthetic checklist","cleanedText":"We meet Tuesday at noon, then review the synthetic checklist."}
 {"timestamp":1797480001000,"cleanedText":"This synthetic legacy row has a saved cleanup."}
 JSONL

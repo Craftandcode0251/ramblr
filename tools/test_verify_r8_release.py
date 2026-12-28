@@ -26,7 +26,7 @@ def valid_classes() -> dict[str, str]:
     for owner, descriptor in VERIFY.JNI_RESULT_CONSTRUCTORS.items():
         classes[f"Lcom/k2fsa/sherpa/onnx/{owner};"] = block(("<init>", descriptor))
     for owner, members in VERIFY.REFLECTION_CONTRACT.items():
-        classes[f"Lcom/trevornk/ramblr/{owner};"] = block(*members.items())
+        classes[f"Lcom/craftandcode/voicenotes/{owner};"] = block(*members.items())
     return classes
 
 
@@ -59,8 +59,8 @@ class R8ContractFixturesTest(unittest.TestCase):
 
     def test_rejects_reflection_member_type_mutation(self):
         classes = valid_classes()
-        classes["Lcom/trevornk/ramblr/SelfUpdatePrefs;"] = block(
-            ("INSTANCE", "Lcom/trevornk/ramblr/SelfUpdatePrefs;"),
+        classes["Lcom/craftandcode/voicenotes/SelfUpdatePrefs;"] = block(
+            ("INSTANCE", "Lcom/craftandcode/voicenotes/SelfUpdatePrefs;"),
             ("isNotifyEnabled", "(Landroid/content/Context;)V"))
         self.assert_rejected(classes)
 

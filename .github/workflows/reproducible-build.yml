@@ -78,8 +78,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/verify_r8_release.py --source \
-            --storefront-apk app/build/outputs/apk/storefront/release/Ramblr-*-storefront-release.apk \
-            --github-apk app/build/outputs/apk/github/release/Ramblr-*-github-release.apk \
+            --storefront-apk app/build/outputs/apk/storefront/release/VoiceNotes-*-storefront-release.apk \
+            --github-apk app/build/outputs/apk/github/release/VoiceNotes-*-github-release.apk \
             --storefront-mapping app/build/outputs/mapping/storefrontRelease/mapping.txt \
             --github-mapping app/build/outputs/mapping/githubRelease/mapping.txt
           python3 - <<'PY' > r8-unit-test-summary.txt
@@ -114,11 +114,11 @@ jobs:
           #
           # Publishing the storefront APK is the *prerequisite* for flipping the fdroiddata
           # recipe to `gradle: [storefront]` and repointing `Binaries:` at
-          # Ramblr-<version>-storefront-release.apk -- the metadata must not be switched before
+          # VoiceNotes-<version>-storefront-release.apk -- the metadata must not be switched before
           # a matching signed reference binary exists at that URL, or F-Droid's binary
           # comparison has nothing to compare against.
           path: |
-            app/build/outputs/apk/*/release/Ramblr-*-release.apk
+            app/build/outputs/apk/*/release/VoiceNotes-*-release.apk
             app/build/outputs/mapping/*Release/mapping.txt
             app/build/outputs/mapping/*Release/usage.txt
             app/build/outputs/mapping/*Release/configuration.txt

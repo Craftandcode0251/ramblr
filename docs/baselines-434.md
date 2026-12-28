@@ -1,6 +1,6 @@
 # Offline and physical-mic baselines (#434)
 
-Consolidated public baseline report for Ramblr issue #434. Original checked-in reports—[paired-offline-baseline-434.md](paired-offline-baseline-434.md), [stop-to-insertion-426.md](stop-to-insertion-426.md), [pipeline-timing-426.md](pipeline-timing-426.md), and [local-dictation-bench-440.md](local-dictation-bench-440.md)—and public repository references (including [PR #447](https://github.com/trevornk/ramblr/pull/447)) are authoritative for schemas, protocols, and full checksum tables.
+Consolidated public baseline report for Ramblr issue #434. Original checked-in reports—[paired-offline-baseline-434.md](paired-offline-baseline-434.md), [stop-to-insertion-426.md](stop-to-insertion-426.md), [pipeline-timing-426.md](pipeline-timing-426.md), and [local-dictation-bench-440.md](local-dictation-bench-440.md)—and public repository references (including [PR #447](https://github.com/craftandcode/voicenotes/pull/447)) are authoritative for schemas, protocols, and full checksum tables.
 
 All benchmarks below exercised **local Parakeet TDT 0.6B v3 int8** offline (cleanup and preview off) using isolated debug/benchmark APKs—**benchmark builds are not shipping APKs**. File-input emulator timings and physical-microphone on-device timings measure different pipelines and are kept separate. This report documents observed aggregates, uncertainty, and tradeoffs; it makes no sweeping promotion or field-generalization claims.
 

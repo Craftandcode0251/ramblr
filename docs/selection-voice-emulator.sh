@@ -21,7 +21,7 @@ routable_defaults=$(printf '%s\n%s\n' "$routes4" "$routes6" |
 echo "emulator-5576 $avd: airplane mode on, Wi-Fi disabled, no routable default network"
 
 [[ "${1:-}" != --check ]] || exit 0
-test=com.trevornk.ramblr.SelectionVoiceDeviceTest
+test=com.craftandcode.voicenotes.SelectionVoiceDeviceTest
 if [[ "${1:-}" == --fixture ]]; then
     args=(-e class "$test#realAsrPreviewCancelAndApply" -e feedMic true)
 else
@@ -30,5 +30,5 @@ fi
 results=$(mktemp)
 trap 'rm -f "$results"' EXIT
 "${adb[@]}" shell am instrument -w -r "${args[@]}" \
-    com.trevornk.ramblr.test/androidx.test.runner.AndroidJUnitRunner | tee "$results"
+    com.craftandcode.voicenotes.test/androidx.test.runner.AndroidJUnitRunner | tee "$results"
 rg -q 'OK \([1-9][0-9]* tests?\)' "$results"

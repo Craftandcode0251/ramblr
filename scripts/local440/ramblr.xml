@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Synthetic local baseline for the isolated com.trevornk.ramblr.w3440 package only. -->
+<!-- Synthetic local baseline for the isolated com.craftandcode.voicenotes.w3440 package only. -->
 <map>
     <boolean name="use_local" value="true" />
     <string name="model_name">sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8</string>

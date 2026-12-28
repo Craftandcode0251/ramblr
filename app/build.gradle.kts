@@ -9,7 +9,7 @@ plugins {
 }
 
 val localBench440 = providers.gradleProperty("ramblrLocalBench440").map(String::toBooleanStrict).getOrElse(false)
-val localBenchApplicationId = "com.trevornk.ramblr.w3440"
+val localBenchApplicationId = "com.craftandcode.voicenotes.w3440"
 if (localBench440) layout.buildDirectory.set(layout.projectDirectory.dir("build/local-bench-440"))
 
 // Optional self-hosted OmniRoute-style cleanup gateway (see OmniRoute.kt / ADR-0001). Never
@@ -47,7 +47,7 @@ val keystoreProperties = Properties().apply {
 val hasReleaseSigning = keystoreProperties.getProperty("storeFile") != null
 
 android {
-    namespace = "com.trevornk.ramblr"
+    namespace = "com.craftandcode.voicenotes"
     compileSdk = 36
     ndkVersion = "27.2.12479018"
 
@@ -68,7 +68,7 @@ android {
             // The default debug build keeps the release applicationId for the established
             // sideload workflow. Debuggable is AGP's default for this build type already,
             // which is the actual point of this variant: it makes
-            // `adb shell run-as com.trevornk.ramblr` work, so benchmark_log.jsonl and
+            // `adb shell run-as com.craftandcode.voicenotes` work, so benchmark_log.jsonl and
             // quality_log.jsonl (both under filesDir, private-app storage) can be pulled
             // directly over wireless adb instead of round-tripping through Data & Logs's
             // share-to-Gmail flow.
@@ -110,7 +110,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.trevornk.ramblr"
+        applicationId = "com.craftandcode.voicenotes"
         minSdk = 30
         targetSdk = 36
         versionCode = 70
@@ -263,13 +263,13 @@ kotlin {
     }
 }
 
-// Names the built APK "Ramblr-<versionName>-<flavor>-<buildType>.apk" (e.g.
-// Ramblr-1.0.10-github-debug.apk) instead of Gradle's generic default
+// Names the built APK "VoiceNotes-<versionName>-<flavor>-<buildType>.apk" (e.g.
+// VoiceNotes-1.0.10-github-debug.apk) instead of Gradle's generic default
 // "app-github-debug.apk"/"app-storefront-release.apk", so a file downloaded from GitHub
 // Releases or shared directly is recognizable by filename alone. The flavor name was added
 // alongside the "distribution" flavor split (self-update mechanism) -- before that split
 // there was only ever one flavor-less variant, so this used to just be
-// "Ramblr-<versionName>-<buildType>.apk"; anything reading that old filename pattern (CI
+// "VoiceNotes-<versionName>-<buildType>.apk"; anything reading that old filename pattern (CI
 // artifact globs, the release workflow, scripts/cut-release.sh, SelfUpdateResolver) needs
 // updating in lockstep with this rename.
 //
@@ -292,7 +292,7 @@ androidComponents {
             val versionName = output.versionName.get()
             val benchSuffix = if (localBench440) "-w3440-local" else ""
             output.outputFileName.set(
-                "Ramblr-$versionName-${variant.flavorName}-${variant.buildType}$benchSuffix.apk",
+                "VoiceNotes-$versionName-${variant.flavorName}-${variant.buildType}$benchSuffix.apk",
             )
         }
     }
@@ -506,7 +506,7 @@ tasks.register<JavaExec>("runEvalHarness") {
     description = "Replays saved dictation quality observations with --offline-quality, " +
         "or compares prompts using paid provider APIs."
     dependsOn("compileGithubDebugUnitTestKotlin", "processGithubDebugUnitTestJavaRes")
-    mainClass.set("com.trevornk.ramblr.tools.EvalHarnessKt")
+    mainClass.set("com.craftandcode.voicenotes.tools.EvalHarnessKt")
     classpath = tasks.named<Test>("testGithubDebugUnitTest").get().classpath
 }
 
@@ -527,7 +527,7 @@ tasks.register<JavaExec>("runGeminiTranscriptionBenchmark") {
         "paths against the local audio corpus and writes a WER/CER report. Uploads audio and costs real " +
         "API credits; not part of build/test/check."
     dependsOn("compileGithubDebugUnitTestKotlin")
-    mainClass.set("com.trevornk.ramblr.tools.GeminiTranscriptionBenchmarkKt")
+    mainClass.set("com.craftandcode.voicenotes.tools.GeminiTranscriptionBenchmarkKt")
     classpath = tasks.named<Test>("testGithubDebugUnitTest").get().classpath
 }
 

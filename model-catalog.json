@@ -150,7 +150,7 @@
     "modelId": "whisper-large-v3-turbo",
     "displayName": "Groq: Whisper Large v3 Turbo",
     "costPer1MOutputUsd": 0,
-    "description": "Groq's fast, free-tier ASR model \u2014 verified live against Ramblr's real upload (WAV and compressed .m4a) and the prompt vocabulary-biasing param. Default transcription pick for the Groq preset.",
+    "description": "Groq's fast, free-tier ASR model \u2014 verified live against Voice Notes' real upload (WAV and compressed .m4a) and the prompt vocabulary-biasing param. Default transcription pick for the Groq preset.",
     "presetId": "groq"
   },
   {
@@ -172,7 +172,7 @@
     "modelId": "openai/gpt-oss-20b",
     "displayName": "Groq: GPT-OSS 20B",
     "costPer1MOutputUsd": 0,
-    "description": "Groq's cheapest current chat model \u2014 verified live for cleanup via /chat/completions with Ramblr's exact request shape. Default cleanup pick for the Groq preset.",
+    "description": "Groq's cheapest current chat model \u2014 verified live for cleanup via /chat/completions with Voice Notes' exact request shape. Default cleanup pick for the Groq preset.",
     "presetId": "groq"
   },
   {
@@ -194,7 +194,7 @@
     "modelId": "openai/gpt-transcribe",
     "displayName": "OpenRouter: GPT-Transcribe",
     "costPer1MOutputUsd": 0,
-    "description": "OpenRouter's route to OpenAI's gpt-transcribe \u2014 default transcription pick for the OpenRouter preset (not yet verified live against Ramblr's request shape).",
+    "description": "OpenRouter's route to OpenAI's gpt-transcribe \u2014 default transcription pick for the OpenRouter preset (not yet verified live against Voice Notes' request shape).",
     "presetId": "openrouter"
   },
   {
@@ -205,7 +205,7 @@
     "modelId": "openai/gpt-oss-120b",
     "displayName": "OpenRouter: GPT-OSS 120B",
     "costPer1MOutputUsd": 0.25,
-    "description": "Verified live for cleanup via /chat/completions with Ramblr's exact request shape. Default cleanup pick for the OpenRouter preset -- one key routes to many chat models through OpenRouter, this is a solid inexpensive default.",
+    "description": "Verified live for cleanup via /chat/completions with Voice Notes' exact request shape. Default cleanup pick for the OpenRouter preset -- one key routes to many chat models through OpenRouter, this is a solid inexpensive default.",
     "presetId": "openrouter"
   }
 ]

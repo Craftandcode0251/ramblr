@@ -13,7 +13,7 @@ setting: run it on both revisions and diff the results.
 """
 import json, re, subprocess, sys
 
-BASE = "app/src/main/kotlin/com/trevornk/ramblr/"
+BASE = "app/src/main/kotlin/com/craftandcode/voicenotes/"
 ROW = re.compile(r'\bsettingsRow\(\s*(?:title\s*=\s*)?(?:"((?:[^"\\]|\\.)*)"|([^\n,]+))', re.S)
 KEYCALL = re.compile(r'\.(?:get(?:String|Boolean|Int|Long|Float|StringSet)|put(?:String|Boolean|Int|Long|Float|StringSet)|remove|contains)\(\s*"([A-Za-z0-9_.]+)"')
 KEYCONST = re.compile(r'\b((?:[A-Z][A-Z0-9_]*_KEY|KEY_[A-Z0-9_]+|PREF_[A-Z0-9_]+))\b')

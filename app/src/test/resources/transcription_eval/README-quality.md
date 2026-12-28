@@ -12,9 +12,9 @@ Run from the repository root with the local Gradle dependencies already availabl
   --args="--offline-quality --observations '$PWD/app/src/test/resources/transcription_eval/replay-good-v1.json' --routes synthetic-a,synthetic-b"
 
 ./gradlew --offline :app:testGithubDebugUnitTest \
-  --tests 'com.trevornk.ramblr.tools.DictationQualityReplayTest'
+  --tests 'com.craftandcode.voicenotes.tools.DictationQualityReplayTest'
 ./gradlew --offline :app:testStorefrontDebugUnitTest \
-  --tests 'com.trevornk.ramblr.tools.DictationQualityReplayTest'
+  --tests 'com.craftandcode.voicenotes.tools.DictationQualityReplayTest'
 ```
 
 The harness takes `--offline-quality --observations <file> --routes <route[,route...]>`

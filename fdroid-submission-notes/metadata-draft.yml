@@ -1,6 +1,6 @@
-# Corrected fdroiddata recipe for com.trevornk.ramblr
+# Corrected fdroiddata recipe for com.craftandcode.voicenotes
 #
-# Reference copy of what metadata/com.trevornk.ramblr.yml in fdroiddata should
+# Reference copy of what metadata/com.craftandcode.voicenotes.yml in fdroiddata should
 # say. This file is documentation, not something F-Droid reads -- the live MR is
 # fdroid/fdroiddata!42401.
 #
@@ -19,9 +19,9 @@ Categories:
   - Writing
 License: GPL-3.0-only
 AuthorName: Trevor NK
-SourceCode: https://github.com/trevornk/ramblr
-IssueTracker: https://github.com/trevornk/ramblr/issues
-Changelog: https://github.com/trevornk/ramblr/releases
+SourceCode: https://github.com/craftandcode/voicenotes
+IssueTracker: https://github.com/craftandcode/voicenotes/issues
+Changelog: https://github.com/craftandcode/voicenotes/releases
 AutoName: Ramblr
 
 # --- AntiFeatures ---------------------------------------------------------
@@ -64,7 +64,7 @@ AntiFeatures:
       transcription models and the app itself are free-licensed.
 
 RepoType: git
-Repo: https://github.com/trevornk/ramblr.git
+Repo: https://github.com/craftandcode/voicenotes.git
 
 # --- Binaries -------------------------------------------------------------
 # CHANGED from Ramblr-%v-github-release.apk. The github flavor is the sideload
@@ -74,7 +74,7 @@ Repo: https://github.com/trevornk/ramblr.git
 # installs via PackageInstaller). An app that updates itself outside F-Droid
 # does not belong in F-Droid, and the repo's own README designates storefront
 # as the F-Droid/Play build.
-Binaries: https://github.com/trevornk/ramblr/releases/download/v%v/Ramblr-%v-storefront-release.apk
+Binaries: https://github.com/craftandcode/voicenotes/releases/download/v%v/Ramblr-%v-storefront-release.apk
 
 Builds:
   - versionName: 1.0.23

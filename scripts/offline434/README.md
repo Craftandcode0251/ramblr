@@ -41,7 +41,7 @@ across host versions. Keep generated audio outside Git.
 
 The instrumentation owner stages `plan.tsv` and `pcm/` with the pinned model
 files under the target app's `files/offline434/`, runs
-`com.trevornk.ramblr.PairedOfflineFileBenchmark`, and retrieves
+`com.craftandcode.voicenotes.PairedOfflineFileBenchmark`, and retrieves
 `results.jsonl` and `metadata.json` from that directory.
 
 ## Score a captured run

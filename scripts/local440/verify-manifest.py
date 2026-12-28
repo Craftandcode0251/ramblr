@@ -4,8 +4,8 @@
 import argparse
 import xml.etree.ElementTree as ET
 
-PACKAGE = "com.trevornk.ramblr.w3440"
-NAMESPACE = "com.trevornk.ramblr"
+PACKAGE = "com.craftandcode.voicenotes.w3440"
+NAMESPACE = "com.craftandcode.voicenotes"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 FORBIDDEN = {
     "INTERNET", "WRITE_SECURE_SETTINGS", "REQUEST_INSTALL_PACKAGES",

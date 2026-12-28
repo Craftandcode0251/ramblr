@@ -25,8 +25,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <!-- #156 advanced tier: NEVER granted at install (signature|privileged|development), so this
          declaration is inert for every normal user. It exists so a power user can opt in once via
-         `adb shell pm grant com.trevornk.ramblr android.permission.WRITE_SECURE_SETTINGS` (the
-         Tasker pattern), which lets Ramblr manage its own OS accessibility-shortcut bindings
+         `adb shell pm grant com.craftandcode.voicenotes android.permission.WRITE_SECURE_SETTINGS` (the
+         Tasker pattern), which lets Voice Notes manage its own OS accessibility-shortcut bindings
          (accessibility_button_targets / accessibility_shortcut_target_service) and re-enable its
          service in-app: raw Secure writes bypass the invisible-toggle "last shortcut off kills
          the service" sync that #156 is about. Feature-detected at every use
@@ -125,7 +125,7 @@
             android:configChanges="screenLayout|smallestScreenSize|screenSize|orientation|keyboardHidden|uiMode" />
 
         <!-- "Type to fix" selection-menu entry point (#157 Option B): the user selects text in
-             any app, taps Ramblr in the Copy/Paste popup, picks a style, and the cleaned text is
+             any app, taps Voice Notes in the Copy/Paste popup, picks a style, and the cleaned text is
              returned to the host for replacement (or copied to the clipboard when the host says
              the field is read-only).
 
@@ -162,18 +162,18 @@
 
                  Hosts building the text-selection toolbar call
                  queryIntentActivities(ACTION_PROCESS_TEXT, "text/plain") from their own
-                 process, so the *host's* <queries> rules decide whether Ramblr's handler is
+                 process, so the *host's* <queries> rules decide whether Voice Notes' handler is
                  returned at all. Gmail, Google Messages and Keep do NOT declare a
                  PROCESS_TEXT <queries> entry — they only become able to see a handler app
                  when one of their generic <queries> intents (ACTION_VIEW variants) matches
                  some exported intent-filter in that app. ChatGPT/Kiwix appear in those
-                 toolbars because their deep-link/file VIEW filters happen to match; Ramblr
+                 toolbars because their deep-link/file VIEW filters happen to match; Voice Notes
                  (and Claude) had no matching filter, so the entry was silently filtered out
                  (device-verified on a Pixel 10 Pro Fold, Android 16).
 
                  The two filters below exist solely to match those generic VIEW queries.
                  They deliberately omit android.intent.category.DEFAULT, so implicit
-                 intents can never resolve to this activity — Ramblr does not appear in any
+                 intents can never resolve to this activity — Voice Notes does not appear in any
                  link-open chooser (adb-verified) and the activity remains reachable only
                  explicitly. Hosts whose <queries> contain no VIEW intent at all (e.g.
                  SchildiChat) still cannot see any third-party handler; that is
@@ -217,14 +217,14 @@
              statics) whose config XML DOES declare flagRequestAccessibilityButton, enabling the
              nav-bar/floating a11y button, the a11y gesture, and volume-keys-hold invocation —
              at the cost of the INVISIBLE_TOGGLE coupling (#156), which the guard-rail banner
-             covers. Disabled by default so fresh installs and updates show exactly ONE "Ramblr"
+             covers. Disabled by default so fresh installs and updates show exactly ONE "Voice Notes"
              entry in system Settings; the Other ways to start screen's mode switch flips the two
              components via PackageManager.setComponentEnabledSetting (InvocationServiceMode).
              android:label MUST differ from the floating component's (#258): system Settings only
              ever lists one of the two, but automation apps (MacroDroid/Tasker) address services
-             by COMPONENT and present a picker of labels. Two entries both reading "Ramblr" are
+             by COMPONENT and present a picker of labels. Two entries both reading "Voice Notes" are
              indistinguishable, and a macro that captured the inactive one silently no-ops on
-             disable and strips Ramblr from enabled_accessibility_services on enable (AMS drops
+             disable and strips Voice Notes from enabled_accessibility_services on enable (AMS drops
              any entry naming a PM-disabled component). -->
         <service
             android:name=".SystemControlsAccessibilityService"
@@ -286,7 +286,7 @@
              while a dictation is still being transcribed/cleaned AFTER the user has left the
              field, so switching apps mid-transcription doesn't get the work reclaimed. Started
              lazily by DictationRuntime.holdForLeavingHost() from the IME's onFinishInput /
-             onWindowHidden (an allowed background start: Ramblr is still the current input
+             onWindowHidden (an allowed background start: Voice Notes is still the current input
              method), never on the stay-in-field path; stopped the moment the pipeline is
              terminal, and self-limited by a hard cap and onTimeout. The accessibility host does
              not use it.
@@ -363,7 +363,7 @@
             android:excludeFromRecents="true"
             android:noHistory="true" />
 
-        <!-- #254: no-UI trampoline for the "Ramblr was turned off" notification's tap target.
+        <!-- #254: no-UI trampoline for the "Voice Notes was turned off" notification's tap target.
              Same rationale as RestoreIconActivity above (Activity, not receiver, so the shade
              collapses normally) plus one of its own: the base tier's recovery path is starting
              the system Accessibility settings Activity, which a background broadcast cannot
@@ -382,7 +382,7 @@
             android:name=".ServiceRecoveryDismissReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.trevornk.ramblr.action.RECOVERY_NOTIFICATION_DISMISSED" />
+                <action android:name="com.craftandcode.voicenotes.action.RECOVERY_NOTIFICATION_DISMISSED" />
             </intent-filter>
         </receiver>
 
@@ -422,8 +422,8 @@
             android:name=".AutomationOffReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.trevornk.ramblr.action.TURN_OFF" />
-                <action android:name="com.trevornk.ramblr.action.DIAGNOSTIC" />
+                <action android:name="com.craftandcode.voicenotes.action.TURN_OFF" />
+                <action android:name="com.craftandcode.voicenotes.action.DIAGNOSTIC" />
             </intent-filter>
         </receiver>
 

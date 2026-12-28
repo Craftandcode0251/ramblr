@@ -21,7 +21,7 @@ project("ramblr_native")
 # F-Droid's `check apk` on v1.0.9 matched byte-for-byte except for the CMake-built native
 # .so files, whose only real divergence was build-host-specific bytes the compiler bakes
 # into them -- overwhelmingly absolute __FILE__ paths (verified: /Users/aiserver/ramblr/...
-# on this macOS checkout vs /home/vagrant/build/com.trevornk.ramblr/... on F-Droid's Linux
+# on this macOS checkout vs /home/vagrant/build/com.craftandcode.voicenotes/... on F-Droid's Linux
 # buildserver), plus the compiler `.comment` ident and the linker `--build-id` hash.
 #
 # Setting these as directory-scope CMAKE_*_FLAGS *before* the two add_subdirectory() calls
@@ -38,7 +38,7 @@ if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     # The build-host-specific absolute prefix that __FILE__ leaks. Computed from this file's
     # own location (app/src/main/cpp -> repo root is four levels up) so that EACH host maps
     # ITS OWN checkout root to the same stable token: /Users/aiserver/ramblr and
-    # /home/vagrant/build/com.trevornk.ramblr both collapse to "/ramblr", making the embedded
+    # /home/vagrant/build/com.craftandcode.voicenotes both collapse to "/ramblr", making the embedded
     # strings identical across hosts. This single mapping covers every leaking source root the
     # investigation enumerated (app cpp dir, llama.cpp, sherpa-onnx, and sherpa-onnx's vendored
     # deps/*), since all are descendants of the repo root.
@@ -87,7 +87,7 @@ if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     # (crtbegin_so.o/crtend_so.o, or a vendored libunwind.a member) the linker happens to pull in
     # first -- both strings are otherwise byte-identical NDK-clang-18.0.3 idents, just with
     # differing +bolt/-bolt and +mlgo/-mlgo flags baked in per *build-host's own prebuilt object
-    # variant selection*, not per source or compiler-invocation flags Ramblr controls. This is
+    # variant selection*, not per source or compiler-invocation flags Voice Notes controls. This is
     # `.comment`'s ordinary behaviour (SHF_MERGE|SHF_STRINGS: the linker merges byte-identical
     # entries, so hosts that route through a different crt/libunwind object simply keep two
     # distinct ident strings instead of collapsing to one) -- not a bug in the fix above, just an
@@ -128,7 +128,7 @@ if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     set(CMAKE_CXX_ARCHIVE_CREATE "<CMAKE_AR> qcD <TARGET> <LINK_FLAGS> <OBJECTS>")
     set(CMAKE_CXX_ARCHIVE_FINISH "<CMAKE_RANLIB> -D <TARGET>")
 
-    message(STATUS "Ramblr reproducible-build flags active (CMAKE_BUILD_TYPE='${CMAKE_BUILD_TYPE}', repo root '${RAMBLR_REPO_ROOT}')")
+    message(STATUS "Voice Notes reproducible-build flags active (CMAKE_BUILD_TYPE='${CMAKE_BUILD_TYPE}', repo root '${RAMBLR_REPO_ROOT}')")
 endif()
 
 add_subdirectory(llama_cleanup)

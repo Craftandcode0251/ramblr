@@ -13,8 +13,8 @@
     <color name="ime_mic_disabled">#B0B4BA</color>
 
     <!-- Launcher icon colors only, intentionally separate from the app's Material theme colors
-         above (primary/primary_container), which stay untouched. Dark background, neon magenta
-         mic glyph, matching the overlay's default border color. -->
-    <color name="launcher_icon_background">#0D0D0F</color>
-    <color name="launcher_icon_foreground">#FF00FF</color>
+         above (primary/primary_container), which stay untouched. Solid black background with a
+         single white waveform mark. -->
+    <color name="launcher_icon_background">#FF000000</color>
+    <color name="launcher_icon_foreground">#FFFFFFFF</color>
 </resources>

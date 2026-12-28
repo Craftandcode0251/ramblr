@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Legacy Auto Backup rules, used on API 30 (Ramblr's minSdk) through API 30. API 31+ devices use
+  Legacy Auto Backup rules, used on API 30 (Voice Notes' minSdk) through API 30. API 31+ devices use
   data_extraction_rules.xml instead (see android:dataExtractionRules in AndroidManifest.xml), but
   this file is kept as the pre-31 fallback and because some OEM backup agents still consult it.
 

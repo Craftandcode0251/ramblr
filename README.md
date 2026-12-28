@@ -114,7 +114,7 @@ in-app instantly and sidestep that trap. It's entirely optional — without it y
 deep link into system Settings.
 
 ```bash
-adb shell pm grant com.trevornk.ramblr android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant com.craftandcode.voicenotes android.permission.WRITE_SECURE_SETTINGS
 ```
 
 ### 4. Quick Settings tile
@@ -152,8 +152,8 @@ Ramblr never reads your screen to make it work.
 
 ## Getting started
 
-1. **Install** — from [F-Droid](https://f-droid.org/packages/com.trevornk.ramblr/), from the APK on
-   [Releases](https://github.com/trevornk/ramblr/releases), or [build from source](#build-from-source).
+1. **Install** — from [F-Droid](https://f-droid.org/packages/com.craftandcode.voicenotes/), from the APK on
+   [Releases](https://github.com/craftandcode/voicenotes/releases), or [build from source](#build-from-source).
    F-Droid builds the `storefront` flavor (no self-update; updates come through F-Droid) and
    usually lags GitHub releases.
 2. **Open Ramblr and follow the setup walkthrough.** It starts offline-friendly: you pick the
@@ -361,8 +361,8 @@ default) is an **experimental** cloud streaming path. It needs cloud transcripti
 costs roughly 1.8× the batch price, and hasn't completed real-device validation. If a stream fails,
 the recording still finishes over the normal batch path. Interim text is rendered by both the
 Ramblr Voice keyboard and the floating icon
-([#233](https://github.com/trevornk/ramblr/issues/233),
-[#245](https://github.com/trevornk/ramblr/issues/245)).
+([#233](https://github.com/craftandcode/voicenotes/issues/233),
+[#245](https://github.com/craftandcode/voicenotes/issues/245)).
 
 ---
 
@@ -436,16 +436,16 @@ the bubble up and tappable.
 - Cloud modes require your own API key.
 - Ramblr Voice is not a replacement keyboard — no letters, numbers, symbols, swipe, or emoji.
 - Recording is capped at 10 minutes; clips under 300 ms are discarded rather than uploaded.
-- Ramblr is distributed on [F-Droid](https://f-droid.org/packages/com.trevornk.ramblr/) (a
+- Ramblr is distributed on [F-Droid](https://f-droid.org/packages/com.craftandcode.voicenotes/) (a
   `storefront` build with no self-update, usually a little behind) and as APKs on
-  [GitHub Releases](https://github.com/trevornk/ramblr/releases). It is not on Google Play, and I
+  [GitHub Releases](https://github.com/craftandcode/voicenotes/releases). It is not on Google Play, and I
   don't plan to put it there — Accessibility apps face real policy scrutiny; see
-  [#99](https://github.com/trevornk/ramblr/issues/99). Or build from source.
+  [#99](https://github.com/craftandcode/voicenotes/issues/99). Or build from source.
 - If another app takes the microphone (or Android blocks it) mid-recording, dictation stops and
   tells you.
 
 There's no table of tested apps here, because building one honestly means exercising each app on a
-real device — tracked in [#5](https://github.com/trevornk/ramblr/issues/5). Don't read a missing app
+real device — tracked in [#5](https://github.com/craftandcode/voicenotes/issues/5). Don't read a missing app
 as either supported or unsupported.
 
 **Requires Android 11 (API 30) or newer.**
@@ -476,7 +476,7 @@ nothing extra, and switching back to **Always** stops it right away.
 Requires JDK 17 and the Android SDK.
 
 ```bash
-git clone --recursive https://github.com/trevornk/ramblr.git && cd ramblr
+git clone --recursive https://github.com/craftandcode/voicenotes.git && cd ramblr
 make build
 ```
 
@@ -494,7 +494,7 @@ make clean
 ### Distribution flavors
 
 - **`github`** (default) — the sideload build on
-  [Releases](https://github.com/trevornk/ramblr/releases). The only flavor with self-update.
+  [Releases](https://github.com/craftandcode/voicenotes/releases). The only flavor with self-update.
 - **`storefront`** — what F-Droid builds, and the flavor to use for any app store. Self-update code
   is **physically absent** from the compiled classes, not runtime-disabled:
   `make build FLAVOR=storefront`.
@@ -548,7 +548,7 @@ every push and PR against `main`.
 
 `PostProcessorTest.kt` checks JSON parsing, not output *quality*. To compare cleanup prompts
 side by side there's a manual harness at
-`app/src/test/kotlin/com/trevornk/ramblr/tools/EvalHarness.kt` — a standalone `main()`, not a JUnit
+`app/src/test/kotlin/com/craftandcode/voicenotes/tools/EvalHarness.kt` — a standalone `main()`, not a JUnit
 test. It compiles during `make test` but is never run by it.
 
 Samples live in `app/src/test/resources/eval_samples/` (23 synthetic dictation samples plus a
@@ -572,7 +572,7 @@ manual side-by-side review — the harness does not score output automatically. 
 ### Transcription benchmark
 
 A separate manual benchmark measures the *transcription* stage — how accurately Gemini turns audio
-into text — via `app/src/test/kotlin/com/trevornk/ramblr/tools/GeminiTranscriptionBenchmark.kt`
+into text — via `app/src/test/kotlin/com/craftandcode/voicenotes/tools/GeminiTranscriptionBenchmark.kt`
 (also a standalone `main()`). Scoring, manifest validation, and WAV→PCM conversion
 (`TranscriptionMetrics.kt`, `TranscriptionEvalManifest.kt`, `WavPcm.kt`) *are* covered by real unit
 tests that run in CI.
@@ -617,7 +617,7 @@ OMNIROUTE_BASE_URL=https://your-gateway.example/v1
 ```
 
 Leave it unset and the option doesn't appear in the provider picker. See
-`app/src/main/kotlin/com/trevornk/ramblr/OmniRoute.kt`.
+`app/src/main/kotlin/com/craftandcode/voicenotes/OmniRoute.kt`.
 
 ## Contributing
 
@@ -629,7 +629,7 @@ export JAVA_HOME=/path/to/jdk-17
 ./gradlew assembleGithubDebug
 ```
 
-Keep diffs focused and add or update tests for new logic — see `app/src/test/kotlin/com/trevornk/ramblr/`
+Keep diffs focused and add or update tests for new logic — see `app/src/test/kotlin/com/craftandcode/voicenotes/`
 for conventions (small, well-named `@Test` functions, one behavior each, pure logic factored out of
 Android classes so it's testable without Robolectric).
 

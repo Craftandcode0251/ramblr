@@ -56,8 +56,8 @@
 
     <string name="vocab_transfer_error_picker_unavailable">No file picker is available on this device.</string>
     <string name="vocab_transfer_error_read_failed">Could not read the selected file. Check that it is still available and try again.</string>
-    <string name="vocab_transfer_error_invalid_file">This file is not a valid Ramblr vocabulary export.</string>
-    <string name="vocab_transfer_error_unsupported_version">This version of Ramblr does not support the vocabulary file’s format version.</string>
+    <string name="vocab_transfer_error_invalid_file">This file is not a valid Voice Notes vocabulary export.</string>
+    <string name="vocab_transfer_error_unsupported_version">This version of Voice Notes does not support the vocabulary file’s format version.</string>
     <string name="vocab_transfer_error_invalid_entries">This vocabulary file contains unsupported or malformed entries.</string>
     <string name="vocab_transfer_error_limit_file_size">This file exceeds the maximum vocabulary import size.</string>
     <string name="vocab_transfer_error_stale_preview">Your vocabulary changed while reviewing this preview. Choose the file again to refresh before applying.</string>
@@ -75,5 +75,5 @@
     <string name="vocab_transfer_error_read_local">Could not read the vocabulary or confirmed corrections stored on this device.</string>
     <string name="vocab_transfer_error_limit_entries">The file exceeds the limits for vocabulary terms or correction rules.</string>
     <string name="vocab_transfer_error_invalid_result">The vocabulary and corrections would exceed the transfer limits or contain entries that cannot be transferred. Review your vocabulary and correction rules before trying again.</string>
-    <string name="vocab_transfer_error_uncertain">Ramblr could not confirm that all changes were rolled back. Check your vocabulary and correction rules before trying again.</string>
+    <string name="vocab_transfer_error_uncertain">Voice Notes could not confirm that all changes were rolled back. Check your vocabulary and correction rules before trying again.</string>
 </resources>

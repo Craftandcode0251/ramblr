@@ -329,7 +329,7 @@ LLMInference::startCompletion(const char *query) {
     }
     _promptTokens = common_tokenize(llama_model_get_vocab(_model), prompt, true, true);
 
-    // Prefix reuse (#155 follow-up). Ramblr's cleanup prompt is a *stable prefix by
+    // Prefix reuse (#155 follow-up). Voice Notes' cleanup prompt is a *stable prefix by
     // construction*: the system prompt (task instructions + the user's personal vocabulary) is
     // rendered first and is byte-identical across dictations, while only the transcript at the
     // tail varies. Re-decoding that shared prefix on every completion is pure waste -- it is the

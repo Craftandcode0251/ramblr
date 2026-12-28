@@ -29,7 +29,7 @@ Benchmark rows retain lengths and provider/model identifiers. Durable rows seria
 Use an API 33+ isolated emulator with a fresh Github debug install and an unlocked display. The replay uses fixed text without recording audio, running recognition/cleanup, or contacting a provider. Run from the worktree root. Set `serial` to the isolated emulator's serial and `evidence` to an existing evidence directory.
 
 ```sh
-pkg=com.trevornk.ramblr
+pkg=com.craftandcode.voicenotes
 ./gradlew --offline --console=plain :app:assembleGithubDebug
 version=$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts)
 apk="app/build/outputs/apk/github/debug/Ramblr-${version}-github-debug.apk"

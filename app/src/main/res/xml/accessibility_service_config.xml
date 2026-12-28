@@ -9,7 +9,7 @@
      always hands back an empty list, and WhisperAccessibilityService.findInjectionCandidates()'s
      multi-window scan (dialogs, popups, split-screen) was dead code, silently degrading those
      targets to clipboard fallback. Deliberately NOT flagDefault: no flags were declared before
-     (effective flags = 0), and flagDefault would newly make Ramblr the default handler for its
+     (effective flags = 0), and flagDefault would newly make Voice Notes the default handler for its
      feedbackGeneric type, a behavior change unrelated to the window scan.
 
      flagReportViewIds: without it AccessibilityNodeInfo.viewIdResourceName is always null for
@@ -22,7 +22,7 @@
      flag is not just "offer the a11y button" — it also reclassifies the service as
      INVISIBLE_TOGGLE (AccessibilityUtil.getAccessibilityServiceFragmentType reads ONLY
      targetSdk + this flag), which makes the OS weld the service's enabled state to its shortcut
-     bindings: turning off the last "Ramblr shortcut" switch in system Settings silently turns
+     bindings: turning off the last "Voice Notes shortcut" switch in system Settings silently turns
      off the whole service. Without the flag this component is an ordinary TOGGLE service —
      independent on/off switch in Settings, no system button/gesture, no trap — i.e. the exact
      pre-#211 behavior. Existing installs' enabled_accessibility_services entries already point
@@ -33,7 +33,7 @@
      isAccessibilityTool (Refs #448): Android 17 Advanced Protection only lets packages whose
      accessibility services ALL declare android:isAccessibilityTool="true" run
      (AccessibilityManagerService.getPermittedServicesStrictApm), so both components must declare
-     it. Ramblr provides voice-based input for people who cannot easily type (motor impairments),
+     it. Voice Notes provides voice-based input for people who cannot easily type (motor impairments),
      which is on Google's list of qualifying accessibility tools
      (support.google.com/googleplay/android-developer/answer/10964491). The attribute only
      (a) lets the service run under Advanced Protection and (b) suppresses the OS
