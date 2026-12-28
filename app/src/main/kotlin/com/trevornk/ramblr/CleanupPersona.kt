@@ -39,7 +39,17 @@ data class CleanupPersona(
  * manager instead of silently vanishing (see [CustomPersonaStore.ensureLegacySeeded]).
  */
 object CleanupPersonas {
-    // Default since the 2026-10 cleanup-quality investigation (see PostProcessor.NATURAL_PROMPT).
+    // Default for this build (2026-12): dictation that mixes English, Hindi and other Indian
+    // languages, with an explanation the speaker gives after a term moved into brackets next to
+    // it (see PostProcessor.HINGLISH_PROMPT). Listed first so a fresh install with no saved
+    // "cleanup_style" key infers it from the active prompt, and [DEFAULT] points at it.
+    val HINGLISH = CleanupPersona(
+        key = "hinglish",
+        title = "Hinglish",
+        subtitle = "Keeps your English-Hindi mix, puts a term's explanation in brackets, fixes punctuation",
+        prompt = PostProcessor.HINGLISH_PROMPT,
+    )
+    // Shipped default from the 2026-10 cleanup-quality investigation (see PostProcessor.NATURAL_PROMPT).
     val NATURAL = CleanupPersona(
         key = "natural",
         title = "Natural",
@@ -108,14 +118,15 @@ object CleanupPersonas {
         isBuiltIn = false,
     )
 
-    /** Every built-in persona, in the order shown in Settings (NATURAL first as the default). */
-    val BUILT_IN: List<CleanupPersona> = listOf(NATURAL, FORMAL, CASUAL, NOTES, EMAIL, CONCISE, DIPLOMATIC)
+    /** Every built-in persona, in the order shown in Settings (HINGLISH first as the default). */
+    val BUILT_IN: List<CleanupPersona> =
+        listOf(HINGLISH, NATURAL, FORMAL, CASUAL, NOTES, EMAIL, CONCISE, DIPLOMATIC)
 
     /** Retired built-ins (#103): no longer shown as defaults, but still resolvable by key and
      *  seeded once into [CustomPersonaStore] so existing selections/quick-menu entries survive. */
     val LEGACY_RETIRED: List<CleanupPersona> = listOf(GANGSTER, SMART, TEACHER)
 
-    val DEFAULT = NATURAL
+    val DEFAULT = HINGLISH
 
     /** Built-in-only lookup by key, falling back through [LEGACY_RETIRED] before [DEFAULT] --
      *  used directly by call sites and tests that only care about shipped personas. Custom
