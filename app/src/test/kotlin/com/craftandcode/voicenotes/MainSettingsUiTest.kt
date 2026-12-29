@@ -178,7 +178,7 @@ class MainSettingsUiTest {
             groups["Speech and text"],
         )
         assertEquals(listOf("Floating icon", "Voice keyboard", "Other ways to start", "Recording"), groups["Starting dictation"])
-        assertEquals(listOf("History", "Audio files"), groups["Your recordings"])
+        assertEquals(listOf("History", "Audio files", "Meetings"), groups["Your recordings"])
         assertEquals(listOf("Privacy", "Backup & restore"), groups["Privacy and data"])
         // "Updates" is github-flavor only, so it is not asserted here.
         assertEquals(listOf("Setup", "Diagnostics"), groups["More"]!!.take(2))
