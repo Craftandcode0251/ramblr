@@ -304,6 +304,22 @@
         <activity android:name=".AudioFilesActivity" android:exported="false"
             android:configChanges="screenLayout|smallestScreenSize|screenSize|orientation|keyboardHidden|uiMode" />
 
+        <!-- Meeting notes: record a room, get a diarized transcript plus notes. Internal-only
+             like every other Settings sub-screen. -->
+        <activity android:name=".MeetingActivity" android:exported="false"
+            android:configChanges="screenLayout|smallestScreenSize|screenSize|orientation|keyboardHidden|uiMode" />
+        <activity android:name=".MeetingDetailActivity" android:exported="false"
+            android:configChanges="screenLayout|smallestScreenSize|screenSize|orientation|keyboardHidden|uiMode" />
+
+        <!-- Meeting notes: processes one recording (decode, transcribe, group voices, notes) in
+             the background. `dataSync` because the work is local file processing, matching
+             AudioTranscriptionService, and it reuses the permission already declared. Started
+             only from a visible Meeting screen. Not exported. -->
+        <service
+            android:name=".MeetingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
         <!-- #285 share target for audio. Necessarily exported (the share sheet launches it); it
              accepts only content:// URIs, never this app's own providers, and does no work itself
              beyond queuing. Invisible: transparent theme, no history, out of Recents, finishes in

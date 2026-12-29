@@ -236,4 +236,45 @@
     <string name="dictation_guided_subtitle">Review or change your dictation preset</string>
     <string name="dictation_advanced_title">Advanced</string>
     <string name="dictation_advanced_subtitle">Manual controls for dictation, providers, and tuning</string>
+
+    <!-- Meeting notes (#meetings): record a room, get a transcript that says who spoke, plus
+         notes. Everything here is on-device; nothing in this section mentions a cloud provider. -->
+    <string name="meetings_row_title">Meetings</string>
+    <string name="meetings_row_sub">Record a room, get notes that say who said what</string>
+    <string name="meetings_title">Meetings</string>
+    <string name="meetings_intro">Record a room and get a transcript that says who spoke, plus notes. It all runs on this phone: the audio never leaves it.</string>
+    <string name="meetings_record">Record a meeting</string>
+    <string name="meetings_record_sub">Tap to start. Keeps recording while you use other apps.</string>
+    <string name="meetings_record_stop">Recording. Tap to stop and write the notes.</string>
+    <string name="meetings_model">Voice separation</string>
+    <string name="meetings_model_installed">Installed. Tells the voices apart in a meeting.</string>
+    <string name="meetings_model_missing">Not downloaded yet (28 MB). Tap to download.</string>
+    <string name="meetings_model_ready_toast">The voice model is already installed.</string>
+    <string name="meetings_download_started">Downloading the voice model. Notes start once it is ready.</string>
+    <string name="meetings_section">Meetings</string>
+    <string name="meetings_empty">No meetings yet. Record one and it appears here.</string>
+    <string name="meetings_mic_denied">Microphone permission is needed to record a meeting.</string>
+    <string name="meetings_not_saved">That recording was too short to keep.</string>
+    <string name="meetings_waiting_for_model">Recording saved. Downloading the voice model first; the notes start when it is ready.</string>
+    <string name="meetings_status_queued">Waiting to be processed.</string>
+    <string name="meetings_status_processing">Transcribing and telling the voices apart. You can leave this screen.</string>
+    <string name="meetings_status_failed">It did not finish.</string>
+    <string name="meetings_row_title_args">%1$s · %2$d min</string>
+    <string name="meetings_row_summary">%1$d voices, %2$d turns</string>
+    <string name="meetings_detail_subtitle">%1$s long · %2$d voices · %3$d turns</string>
+    <string name="meetings_detail_notes">Notes</string>
+    <string name="meetings_no_notes">No notes for this meeting.</string>
+    <string name="meetings_detail_speakers">Who was there</string>
+    <string name="meetings_speaker_talk">%1$s speaking. Tap to name this voice.</string>
+    <string name="meetings_detail_transcript">Transcript</string>
+    <string name="meetings_turn_title">%1$s · %2$s</string>
+    <string name="meetings_detail_retry">Try again</string>
+    <string name="meetings_rename_title">Who is this?</string>
+    <string name="meetings_rename_hint">Name</string>
+    <string name="meetings_rename_save">Save</string>
+    <string name="meetings_missing">That meeting is gone.</string>
+    <string name="meetings_working_title">Working on your meeting</string>
+    <string name="meetings_working_text">Transcribing and telling the voices apart</string>
+    <string name="meetings_channel_name">Meeting notes</string>
+    <string name="meetings_channel_description">Progress while a meeting is transcribed</string>
 </resources>

@@ -210,6 +210,14 @@ class MainActivity : BaseSettingsActivity() {
         audioFilesRowSub = audioFilesRow.findViewWithTag("subtitle")
         sections.addView(audioFilesRow)
 
+        // Meetings: record a room, then get notes that say who spoke. Same recorder as Audio
+        // files, a different pipeline afterwards (speaker separation + notes).
+        sections.addView(settingsRow(
+            getString(R.string.meetings_row_title),
+            getString(R.string.meetings_row_sub),
+            icon = R.drawable.ic_settings_graphic_eq,
+        ) { startActivity(Intent(this, MeetingActivity::class.java)) })
+
         sections.addView(sectionHeader("Privacy and data"))
 
         sections.addView(settingsRow(

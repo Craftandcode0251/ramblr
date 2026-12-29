@@ -145,6 +145,13 @@ data class Model(
      */
     val isVadModel: Boolean = false,
     /**
+     * A single-file speaker-embedding model (meeting notes), installed under its own
+     * `speaker_models/` directory (see [ModelDownloader.kindDir]) so it can never be mistaken for
+     * a transcription model by [LocalTranscriber.availableModels]'s directory scan. Same
+     * single-file install path as [isVadModel], via [isSingleFile].
+     */
+    val isSpeakerModel: Boolean = false,
+    /**
      * License this model's weights are published under (F-Droid inclusion review). Defaults to
      * [CC_BY_4_0], which is correct for the NeMo ASR entries that make up most of the catalog;
      * every entry states it explicitly anyway rather than leaning on the default, since a silent
@@ -160,7 +167,7 @@ data class Model(
     /** True for any catalog entry installed as one file with no extraction step (#37's local-
      *  cleanup GGUFs and #108's VAD ONNX model) -- as opposed to the tar.bz2 ASR archives, which
      *  use [ModelDownloader.extractAndInstall] instead. */
-    val isSingleFile: Boolean get() = isLocalCleanup || isVadModel
+    val isSingleFile: Boolean get() = isLocalCleanup || isVadModel || isSpeakerModel
 
     /**
      * True when downloading this model requires showing the user its license terms first and
@@ -523,6 +530,38 @@ val SILERO_VAD_MODEL = Model(
 
 val VAD_MODEL_CATALOG = listOf(SILERO_VAD_MODEL)
 
+/**
+ * Speaker-embedding model for meeting notes: turns each detected utterance into one voice vector
+ * so the transcript can say who spoke, and so a voice named once is recognised next time.
+ *
+ * CAM++ trained on Chinese + English (3D-Speaker, Apache-2.0). Chosen over the English-only
+ * alternatives because the meetings it has to work on are Hinglish, and a voice embedding
+ * describes vocal timbre rather than words, so a zh/en checkpoint carries over to Hindi far
+ * better than an English-only one. 28 MB, one file, no extraction. sha256 verified 2026-12-29 by
+ * downloading the real asset and hashing it locally (28,281,165 bytes).
+ */
+val SPEAKER_EMBEDDING_MODEL = Model(
+    name = "Voice separation",
+    archive = "3dspeaker-campplus-zh-en",
+    sizeMb = 28,
+    quality = "Tells voices apart in a meeting",
+    recommended = true,
+    sha256 = "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+    isLocalCleanup = false,
+    isStreaming = false,
+    isVadModel = false,
+    isSpeakerModel = true,
+    sourceUrl = "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+    fileName = "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+    license = ModelLicense(
+        "Apache-2.0",
+        "https://github.com/modelscope/3D-Speaker/blob/main/LICENSE",
+        isFree = true,
+    ),
+)
+
+val SPEAKER_MODEL_CATALOG = listOf(SPEAKER_EMBEDDING_MODEL)
+
 sealed class DownloadState {
     data class Downloading(val progress: Float) : DownloadState()
     object Extracting : DownloadState()
@@ -624,6 +663,7 @@ object ModelDownloader {
     private fun kindDir(model: Model) = when {
         model.isLocalCleanup -> "cleanup_models"
         model.isVadModel -> "vad_models"
+        model.isSpeakerModel -> "speaker_models"
         model.isStreaming -> "streaming_models"
         else -> "models"
     }
@@ -639,6 +679,14 @@ object ModelDownloader {
     /** The installed single file for a VAD [model] (#108), or null if it isn't fully installed.
      *  Only meaningful for [Model.isVadModel] models. */
     fun vadModelFile(ctx: Context, model: Model): File? {
+        val dir = modelDir(ctx, model)
+        if (!isInstalledDir(dir)) return null
+        return File(dir, model.fileName ?: model.archive)
+    }
+
+    /** The installed single file for a speaker-embedding [model] (meeting notes), or null if it
+     *  isn't fully installed. Only meaningful for [Model.isSpeakerModel] models. */
+    fun speakerModelFile(ctx: Context, model: Model): File? {
         val dir = modelDir(ctx, model)
         if (!isInstalledDir(dir)) return null
         return File(dir, model.fileName ?: model.archive)
