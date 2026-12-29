@@ -39,7 +39,6 @@ class MeetingActivity : BaseSettingsActivity() {
     private var startedHere = false
     private var savedBeforeStart = 0
     private var pendingAfterPermission: (() -> Unit)? = null
-    private val startedMeetings = mutableSetOf<String>()
 
     private val askPermissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
         val next = pendingAfterPermission
@@ -165,13 +164,16 @@ class MeetingActivity : BaseSettingsActivity() {
         refresh()
     }
 
-    /** Starts the worker for the oldest queued meeting, once per meeting per screen visit. */
+    /**
+     * Starts the worker for the oldest queued meeting, but only when nothing else is being
+     * processed: [MeetingService] runs one meeting at a time, so a second recording waits its
+     * turn here and starts on a later tick once the first one is done.
+     */
     private fun maybeStartQueued() {
         if (!speakerModelReady()) return
-        val queued = MeetingStore.forFilesDir(filesDir).list()
-            .filter { it.status == MeetingStatus.QUEUED }
-            .minByOrNull { it.createdAt } ?: return
-        if (!startedMeetings.add(queued.id)) return
+        val meetings = MeetingStore.forFilesDir(filesDir).list()
+        if (meetings.any { it.status == MeetingStatus.PROCESSING }) return
+        val queued = meetings.filter { it.status == MeetingStatus.QUEUED }.minByOrNull { it.createdAt } ?: return
         MeetingService.start(this, queued.id)
     }
 

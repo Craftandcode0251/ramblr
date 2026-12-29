@@ -23,6 +23,7 @@ class MeetingDetailActivity : BaseSettingsActivity() {
     private lateinit var container: LinearLayout
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var meetingId: String
+    private var startRequested = false
 
     private val store by lazy { MeetingStore.forFilesDir(filesDir) }
 
@@ -42,8 +43,12 @@ class MeetingDetailActivity : BaseSettingsActivity() {
         render()
     }
 
+    /** Polls only while the meeting is still being worked on, so a finished meeting's screen
+     *  stops rebuilding itself under the reader. */
     private val tick = object : Runnable {
         override fun run() {
+            val m = store.get(meetingId)
+            if (m == null || m.status == MeetingStatus.READY || m.status == MeetingStatus.FAILED) return
             render()
             ui.postDelayed(this, 2_000)
         }
@@ -83,6 +88,12 @@ class MeetingDetailActivity : BaseSettingsActivity() {
         when (meeting.status) {
             MeetingStatus.QUEUED -> {
                 container.addView(explainer(getString(R.string.meetings_status_queued)))
+                // The list screen normally starts this; opening the meeting directly (or coming
+                // back to it) has to work too.
+                if (!startRequested) {
+                    startRequested = true
+                    MeetingService.start(this, meetingId)
+                }
                 ui.removeCallbacks(tick)
                 ui.postDelayed(tick, 2_000)
                 return
